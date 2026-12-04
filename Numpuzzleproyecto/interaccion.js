@@ -1,3 +1,25 @@
+
+
+// Agrega estas funciones nuevas al inicio de interaccion.js:
+
+const nombresNiveles = { 1: "Fácil (3x3)", 2: "Medio (4x4)", 3: "Difícil (5x5)" };
+
+async function iniciarDesdeMenu(nivel) {
+    // Oculta el menú y muestra la pantalla del juego
+    document.getElementById("pantalla-menu").style.display = "none";
+    document.getElementById("pantalla-juego").style.display = "block";
+    document.getElementById("titulo-nivel").innerText = nombresNiveles[nivel];
+
+    // Carga el nivel elegido desde Python
+    await cargarNivel(nivel);
+}
+
+function volverAlMenu() {
+    // Oculta el juego y regresa al menú principal
+    document.getElementById("pantalla-juego").style.display = "none";
+    document.getElementById("pantalla-menu").style.display = "block";
+}
+
 let matriz = [];
 let n = 3;
 let movimientos = 0;
@@ -70,3 +92,9 @@ async function manejarClic(f, c) {
 
 // Iniciar automáticamente en Nivel 1 al abrir la página
 cargarNivel(1);
+
+
+
+
+
+

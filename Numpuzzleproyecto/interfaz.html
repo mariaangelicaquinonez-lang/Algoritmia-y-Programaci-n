@@ -1,3 +1,8 @@
+
+
+
+<!--
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,3 +24,39 @@
     <script src="/interaccion.js"></script>
 </body>
 </html>
+-->
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sliding Puzzle - Madera</title>
+    <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+    <!-- PANTALLA 1: MENÚ PRINCIPAL -->
+    <div id="pantalla-menu" class="contenedor caja-menu">
+        <h1>Sliding Puzzle</h1>
+        <p class="subtitulo">Selecciona la dificultad para comenzar</p>
+        <div class="botones-menu">
+            <button onclick="iniciarDesdeMenu(1)">Fácil (3x3)</button>
+            <button onclick="iniciarDesdeMenu(2)">Medio (4x4)</button>
+            <button onclick="iniciarDesdeMenu(3)">Difícil (5x5)</button>
+        </div>
+    </div>
+
+    <!-- PANTALLA 2: TABLERO DE JUEGO (Oculta al inicio) -->
+    <div id="pantalla-juego" class="contenedor" style="display: none;">
+        <div class="barra-superior">
+            <button class="btn-volver" onclick="volverAlMenu()">⬅ Menú</button>
+            <span id="titulo-nivel" class="etiqueta-nivel">Nivel: Fácil</span>
+            <span class="info">Movimientos: <strong id="contador">0</strong></span>
+        </div>
+        <div id="tablero" class="tablero-madera"></div>
+    </div>
+
+    <script src="/interaccion.js"></script>
+</body>
+</html>
+
